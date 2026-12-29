@@ -1,4 +1,4 @@
-import { api, saveToken, USER_TOKEN } from "../api.js";
+import { api, API_URL, saveToken, USER_TOKEN } from "../api.js";
 import { useEffect, useRef, useState, cloneElement, isValidElement, useId, forwardRef, useCallback } from "react";
 import { MapPin, Baby, ChevronDown, Minus, Plus, Users, ArrowLeftRight, Loader2, Luggage, Plane, Search, SearchCheck, Armchair, Bus, Car, CreditCard, Heart, HeartPulse, Info, MoonStar, PlugZap, RefreshCw, ShoppingBag, SquareParking, Utensils, Wifi, Accessibility, CalendarClock, X, ArrowDown, Check as CheckImport, Copy, TriangleAlert, ArrowLeft, Eye, EyeOff, AlertTriangle } from "lucide-react";
 import { z } from "zod";
@@ -1152,7 +1152,7 @@ async function submitReport(input) {
   }
   return {
     ...report,
-    imageUrl: saved.profile ? 'http://localhost:5000/uploads/' + saved.profile : undefined
+    imageUrl: saved.profile ? `${API_URL}/uploads/${saved.profile}` : undefined
   };
 }
 function filterReports(list, opts) {

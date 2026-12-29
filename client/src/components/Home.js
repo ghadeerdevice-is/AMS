@@ -7,9 +7,9 @@ import { SearchCard } from "./Shared.js";
 // The panoramic source is 3:1. Account for object-cover's height-driven crop
 // so the browser does not upscale a small variant inside the taller hero.
 const HERO_SIZES = '(min-width: 1024px) max(960px, 49vw), (min-width: 640px) max(660px, 100vw), 510px';
-const HERO_AVIF = [480, 768, 1024, 1440, 1920, 2172].map(w => `/images/airport-sunrise-${w}.avif ${w}w`).join(', ');
-const HERO_WEBP = [480, 768, 1024, 1440, 1920, 2172].map(w => `/images/airport-sunrise-${w}.webp ${w}w`).join(', ');
-const HERO_JPEG = [1024, 1440, 1920, 2172].map(w => `/images/airport-sunrise-${w}.jpg ${w}w`).join(', ');
+const HERO_AVIF = [480, 768, 1024, 1440, 1920, 2172].map(w => `${process.env.PUBLIC_URL}/images/airport-sunrise-${w}.avif ${w}w`).join(', ');
+const HERO_WEBP = [480, 768, 1024, 1440, 1920, 2172].map(w => `${process.env.PUBLIC_URL}/images/airport-sunrise-${w}.webp ${w}w`).join(', ');
+const HERO_JPEG = [1024, 1440, 1920, 2172].map(w => `${process.env.PUBLIC_URL}/images/airport-sunrise-${w}.jpg ${w}w`).join(', ');
 function HomePage() {
   const [heroFailed, setHeroFailed] = useState(false);
   // Full-bleed: the home boxes stretch edge to edge, inset from the viewport by
@@ -36,7 +36,7 @@ function HomePage() {
             {!heroFailed && <picture>
                 <source type="image/avif" srcSet={HERO_AVIF} sizes={HERO_SIZES} />
                 <source type="image/webp" srcSet={HERO_WEBP} sizes={HERO_SIZES} />
-                <img src="/images/airport-sunrise-1440.jpg" srcSet={HERO_JPEG} sizes={HERO_SIZES} width={2172} height={724} alt="" aria-hidden="true" fetchPriority="high" decoding="async" onError={() => setHeroFailed(true)} className="absolute inset-0 h-full w-full object-cover object-center" />
+                <img src={`${process.env.PUBLIC_URL}/images/airport-sunrise-1440.jpg`} srcSet={HERO_JPEG} sizes={HERO_SIZES} width={2172} height={724} alt="" aria-hidden="true" fetchPriority="high" decoding="async" onError={() => setHeroFailed(true)} className="absolute inset-0 h-full w-full object-cover object-center" />
               </picture>}
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-card via-card/45 to-transparent lg:bg-gradient-to-r lg:from-card lg:via-card/35 lg:to-transparent" />
           </div>
