@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
       - name: Check that the backend address is set
         run: test -n "${{ vars.API_URL }}" || { echo "Add the API_URL repository variable first"; exit 1; }
       - run: npm ci
