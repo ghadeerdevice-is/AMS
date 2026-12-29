@@ -15,9 +15,13 @@ import { fileURLToPath } from "url";
 
 // Import the database connection from config.js
 import db from "./config.js";
+import setup from "./setup.js";
 
 // Create an Express application
 const app = express();
+
+// Render and Railway run the app behind a proxy, so trust it to report https
+app.set("trust proxy", 1);
 
 
 // MIDDLEWARE
@@ -958,7 +962,7 @@ app.get("/reports", readUser, (req, res) => {
             ownerSub: isMine(row) ? row.owner_sub || "" : "",
             createdAt: row.created_at,
             imageUrl: row.profile
-                ? "http://localhost:5000/uploads/" + row.profile
+                ? `${req.protocol}://${req.get("host")}/uploads/` + row.profile
                 : ""
         })));
 
@@ -1197,6 +1201,11 @@ app.use((err, req, res, next) => {
 // START SERVER
 // ==============================
 
-app.listen(5000, () => {
-    console.log("Server running on port 5000");
-});
+const port = process.env.PORT || 5000;
+
+setup()
+    .then(() => app.listen(port, () => console.log("Server running on port " + port)))
+    .catch((err) => {
+        console.log("Database setup failed:", err);
+        process.exit(1);
+    });

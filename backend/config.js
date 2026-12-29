@@ -1,21 +1,16 @@
 import mysql from "mysql2";
 
-const db = mysql.createConnection({
-    host: "localhost",
-    user: "root",
-    password: "",
-    database: "ams_db",
-    port: 3306,
+// Online the values come from environment variables; locally the XAMPP defaults apply
+export const settings = {
+    host: process.env.MYSQLHOST || "localhost",
+    user: process.env.MYSQLUSER || "root",
+    password: process.env.MYSQLPASSWORD || "",
+    database: process.env.MYSQLDATABASE || "ams_db",
+    port: Number(process.env.MYSQLPORT || 3306),
     dateStrings: true
-});
+};
 
-db.connect((err) => {
-    if (err) {
-        console.log("Database connection failed:", err);
-        return;
-    }
-
-    console.log("Connected to MySQL database!");
-});
+// A pool reconnects by itself if the database drops an idle connection
+const db = mysql.createPool(settings);
 
 export default db;
