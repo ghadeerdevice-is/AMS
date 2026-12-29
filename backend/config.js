@@ -7,7 +7,8 @@ export const settings = {
     password: process.env.MYSQLPASSWORD || "",
     database: process.env.MYSQLDATABASE || "ams_db",
     port: Number(process.env.MYSQLPORT || 3306),
-    dateStrings: true
+       dateStrings: true,
+    allowPublicKeyRetrieval: (process.env.MYSQLHOST || "").endsWith(".railway.internal")
 };
 
 // A pool reconnects by itself if the database drops an idle connection
